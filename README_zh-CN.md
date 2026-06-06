@@ -1,69 +1,60 @@
-# Cloud Functions on EdgeOne Pages - Express
+# PSAistudio - SaaS 支付平台
 
-一个基于 Next.js + Tailwind CSS 的函数请求演示网站，展示如何在 EdgeOne Pages 上使用 Cloud Functions 部署 Express 应用。
+一个基于 Next.js、Tailwind CSS 和 TypeScript 构建的现代化 SaaS 支付网站，通过 EdgeOne Pages 云函数部署。
 
-## 🚀 特性
+## 功能特性
 
-- **现代化 UI 设计**：采用黑底白字主题，使用 #1c66e5 作为点缀色
-- **响应式布局**：支持桌面端和移动端，提供最佳用户体验
-- **实时 API 演示**：集成 Express 后端，支持实时函数调用测试
-- **组件化架构**：使用 shadcn/ui 风格的组件系统
-- **TypeScript 支持**：完整的类型定义和类型安全
+- **安全支付** — 符合 PCI 标准的支付处理，端到端加密与欺诈检测。
+- **订阅计费** — 灵活的周期性计费，支持试用、优惠券、按比例计费和多套餐订阅。
+- **开发者优先 API** — RESTful API，提供 SDK、Webhook 和沙箱环境。
+- **响应式设计** — 适配桌面端与移动端，提供最佳用户体验。
+- **TypeScript** — 全栈类型安全。
+- **数据驱动内容** — 所有文本内容集中管理于 `src/data/content.ts`，便于维护和国际化。
 
-## 🛠️ 技术栈
+## 技术栈
 
-### 前端
-- **Next.js 15** - React 全栈框架
-- **React 19** - 用户界面库
-- **TypeScript** - 类型安全的 JavaScript
-- **Tailwind CSS 4** - 实用优先的 CSS 框架
+| 层级 | 技术 |
+|------|------|
+| 前端 | Next.js 15、React 19、TypeScript |
+| 样式 | Tailwind CSS 4、shadcn/ui |
+| 后端 | Express.js（通过 EdgeOne 云函数） |
+| 图标 | Lucide React |
 
-### UI 组件
-- **shadcn/ui** - 高质量 React 组件
-- **Lucide React** - 精美的图标库
-- **class-variance-authority** - 组件样式变体管理
-- **clsx & tailwind-merge** - CSS 类名合并工具
-
-### 后端
-- **Express.js** - Node.js Web 应用框架
-- **Cloud Functions** - EdgeOne Pages 无服务器函数
-
-## 📁 项目结构
+## 项目结构
 
 ```
-express-template/
+psaistudio-payment-website/
 ├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── globals.css     # 全局样式
-│   │   ├── layout.tsx      # 根布局
-│   │   └── page.tsx        # 主页面
-│   ├── components/         # React 组件
-│   │   └── ui/            # UI 基础组件
-│   │       ├── button.tsx  # 按钮组件
-│   │       └── card.tsx    # 卡片组件
-│   └── lib/               # 工具函数
-│       └── utils.ts       # 通用工具
-├── public/                # 静态资源
-├── package.json           # 项目配置
-└── README.md             # 项目文档
+│   ├── app/                    # Next.js App Router
+│   │   ├── globals.css         # 全局样式
+│   │   ├── layout.tsx          # 根布局与元数据
+│   │   └── page.tsx            # 主页面
+│   ├── components/ui/          # 可复用 UI 组件（shadcn/ui）
+│   ├── data/
+│   │   └── content.ts          # 集中式内容数据层
+│   └── lib/
+│       └── utils.ts            # 工具函数
+├── cloud-functions/express/    # Express 云函数
+│   └── [[default]].js
+├── public/                     # 静态资源
+├── package.json
+└── edgeone.json                # EdgeOne Pages 配置
 ```
 
-## 🚀 快速开始
+## 本地开发
 
 ### 环境要求
 
-- Node.js 18+ 
+- Node.js 18+
 - npm 或 yarn
 
 ### 安装依赖
 
 ```bash
 npm install
-# 或
-yarn install
 ```
 
-### 开发模式
+### 启动开发服务器
 
 ```bash
 edgeone pages dev
@@ -77,79 +68,23 @@ edgeone pages dev
 edgeone pages build
 ```
 
-## 🎯 核心功能
+## 部署到 EdgeOne Pages
 
-### 1. 主页面展示
-- 项目标题和描述
-- 一键部署和查看文档按钮
-- Express 代码示例展示
+1. 将代码推送到 GitHub 仓库。
+2. 前往 [EdgeOne Pages 控制台](https://edgeone.ai/pages/new)。
+3. 创建新项目，选择 GitHub 仓库作为来源。
+4. 构建命令和输出目录将从 `edgeone.json` 自动识别。
+5. 点击 **部署**。
 
-### 2. API 调用演示
-- 实时函数调用测试
-- 加载状态显示
-- 结果展示
+[![Deploy with EdgeOne Pages](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/pages/new?from=github&template=express-template)
 
-### 3. 响应式设计
-- 移动端友好的布局
-- 自适应组件尺寸
-- 触摸友好的交互
+## 文档
 
-## 🔧 配置说明
+- [EdgeOne Pages 文档](https://pages.edgeone.ai/document/node-functions)
+- [Next.js 文档](https://nextjs.org/docs)
+- [Tailwind CSS 文档](https://tailwindcss.com/docs)
+- [Express.js 文档](https://expressjs.com)
 
-### Tailwind CSS 配置
-项目使用 Tailwind CSS 4，支持自定义颜色变量：
+## 许可证
 
-```css
-:root {
-  --primary: #1c66e5;        /* 主色调 */
-  --background: #000000;     /* 背景色 */
-  --foreground: #ffffff;     /* 前景色 */
-}
-```
-
-### 组件样式
-使用 `class-variance-authority` 管理组件样式变体，支持多种预设样式。
-
-## 📚 文档入口
-
-- **EdgeOne Pages 官方文档**：[https://pages.edgeone.ai/document/node-functions](https://pages.edgeone.ai/document/node-functions)
-- **Next.js 文档**：[https://nextjs.org/docs](https://nextjs.org/docs)
-- **Tailwind CSS 文档**：[https://tailwindcss.com/docs](https://tailwindcss.com/docs)
-- **Express.js 文档**：[https://expressjs.com](https://expressjs.com)
-
-## 🚀 部署指南
-
-### EdgeOne Pages 部署
-
-1. 将代码推送到 GitHub 仓库
-2. 在 EdgeOne Pages 控制台创建新项目
-3. 选择 GitHub 仓库作为源
-4. 配置构建命令：`npm run build`
-5. 配置输出目录：`.next`
-6. 部署项目
-
-### Cloud Functions 配置
-
-在项目根目录创建 `cloud-functions/` 文件夹，添加 Express 应用：
-
-```javascript
-// cloud-functions/express/[[default]].js
-import express from "express";
-const app = express();
-
-app.get("/", (req, res) => {
-  res.json({ message: "Hello from Express on Cloud Functions!" });
-});
-
-export default app;
-```
-
-
-## 部署
-
-[![Deploy with EdgeOne Pages](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://console.cloud.tencent.com/edgeone/pages/new?from=github&template=express-template)
-
-
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](https://github.com/github/choosealicense.com/blob/gh-pages/_licenses/mit.txt) 文件了解详情。
+MIT

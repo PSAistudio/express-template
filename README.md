@@ -1,69 +1,60 @@
-# Cloud Functions on EdgeOne Pages - Express
+# PSAistudio - SaaS Payment Platform
 
-A function request demonstration website based on Next.js + Tailwind CSS, showcasing how to deploy Express applications using Cloud Functions on EdgeOne Pages.
+A modern SaaS payment website built with Next.js, Tailwind CSS, and TypeScript, deployed on EdgeOne Pages with Cloud Functions.
 
-## 🚀 Features
+## Features
 
-- **Modern UI Design**: Adopts black background with white text theme, using #1c66e5 as accent color
-- **Responsive Layout**: Supports desktop and mobile devices, providing optimal user experience
-- **Real-time API Demo**: Integrated Express backend with real-time function call testing
-- **Component-based Architecture**: Uses shadcn/ui style component system
-- **TypeScript Support**: Complete type definitions and type safety
+- **Secure Payments** — PCI-compliant payment processing with end-to-end encryption and fraud detection.
+- **Subscription Billing** — Flexible recurring billing with trials, coupons, proration, and multi-plan support.
+- **Developer-First API** — RESTful APIs with SDKs, webhooks, and sandbox environments.
+- **Responsive Design** — Optimized for desktop and mobile devices.
+- **TypeScript** — Full type safety across the codebase.
+- **Data-Driven Content** — All text content is centralized in `src/data/content.ts` for easy updates and i18n readiness.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-### Frontend
-- **Next.js 15** - React full-stack framework
-- **React 19** - User interface library
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS 4** - Utility-first CSS framework
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 15, React 19, TypeScript |
+| Styling | Tailwind CSS 4, shadcn/ui |
+| Backend | Express.js via EdgeOne Cloud Functions |
+| Icons | Lucide React |
 
-### UI Components
-- **shadcn/ui** - High-quality React components
-- **Lucide React** - Beautiful icon library
-- **class-variance-authority** - Component style variant management
-- **clsx & tailwind-merge** - CSS class name merging utilities
-
-### Backend
-- **Express.js** - Node.js web application framework
-- **Cloud Functions** - EdgeOne Pages serverless functions
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-express-template/
+psaistudio-payment-website/
 ├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── globals.css     # Global styles
-│   │   ├── layout.tsx      # Root layout
-│   │   └── page.tsx        # Main page
-│   ├── components/         # React components
-│   │   └── ui/            # UI base components
-│   │       ├── button.tsx  # Button component
-│   │       └── card.tsx    # Card component
-│   └── lib/               # Utility functions
-│       └── utils.ts       # Common utilities
-├── public/                # Static assets
-├── package.json           # Project configuration
-└── README.md             # Project documentation
+│   ├── app/                    # Next.js App Router
+│   │   ├── globals.css         # Global styles
+│   │   ├── layout.tsx          # Root layout & metadata
+│   │   └── page.tsx            # Main page
+│   ├── components/ui/          # Reusable UI components (shadcn/ui)
+│   ├── data/
+│   │   └── content.ts          # Centralized content data layer
+│   └── lib/
+│       └── utils.ts            # Utility functions
+├── cloud-functions/express/    # Express Cloud Function
+│   └── [[default]].js
+├── public/                     # Static assets
+├── package.json
+└── edgeone.json                # EdgeOne Pages config
 ```
 
-## 🚀 Quick Start
+## Local Development
 
-### Requirements
+### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 
 ### Install Dependencies
 
 ```bash
 npm install
-# or
-yarn install
 ```
 
-### Development Mode
+### Run Development Server
 
 ```bash
 edgeone pages dev
@@ -71,82 +62,29 @@ edgeone pages dev
 
 Visit [http://localhost:8088](http://localhost:8088) to view the application.
 
-### Build Production Version
+### Build for Production
 
 ```bash
 edgeone pages build
 ```
 
-## 🎯 Core Features
+## Deployment on EdgeOne Pages
 
-### 1. Main Page Display
-- Project title and description
-- One-click deployment and view documentation buttons
-- Express code example showcase
-
-### 2. API Call Demo
-- Real-time function call testing
-- Loading state display
-- Result display
-
-### 3. Responsive Design
-- Mobile-friendly layout
-- Adaptive component sizing
-- Touch-friendly interactions
-
-## 🔧 Configuration
-
-### Tailwind CSS Configuration
-The project uses Tailwind CSS 4 with custom color variables:
-
-```css
-:root {
-  --primary: #1c66e5;        /* Primary color */
-  --background: #000000;     /* Background color */
-  --foreground: #ffffff;     /* Foreground color */
-}
-```
-
-### Component Styling
-Uses `class-variance-authority` to manage component style variants with multiple preset styles.
-
-## 📚 Documentation
-
-- **EdgeOne Pages Official Docs**: [https://pages.edgeone.ai/document/node-functions](https://pages.edgeone.ai/document/node-functions)
-- **Next.js Documentation**: [https://nextjs.org/docs](https://nextjs.org/docs)
-- **Tailwind CSS Documentation**: [https://tailwindcss.com/docs](https://tailwindcss.com/docs)
-- **Express.js Documentation**: [https://expressjs.com](https://expressjs.com)
-
-## 🚀 Deployment Guide
-
-### EdgeOne Pages Deployment
-
-1. Push code to GitHub repository
-2. Create new project in EdgeOne Pages console
-3. Select GitHub repository as source
-4. Configure build command: `edgeone pages build`
-5. Deploy project
-
-### Cloud Functions Configuration
-
-Create `cloud-functions/` folder in project root and add Express application:
-
-```javascript
-// cloud-functions/express/[[default]].js
-import express from "express";
-const app = express();
-
-app.get("/", (req, res) => {
-  res.json({ message: "Hello from Express on Cloud Functions!" });
-});
-
-export default app;
-```
-
-## Deploy
+1. Push your code to a GitHub repository.
+2. Go to the [EdgeOne Pages console](https://edgeone.ai/pages/new).
+3. Create a new project and select your GitHub repository as the source.
+4. The build command and output directory are auto-detected from `edgeone.json`.
+5. Click **Deploy**.
 
 [![Deploy with EdgeOne Pages](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/pages/new?from=github&template=express-template)
 
-## 📄 License
+## Documentation
 
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/github/choosealicense.com/blob/gh-pages/_licenses/mit.txt) file for details.
+- [EdgeOne Pages Docs](https://pages.edgeone.ai/document/node-functions)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [Express.js Documentation](https://expressjs.com)
+
+## License
+
+MIT
