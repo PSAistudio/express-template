@@ -13,8 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cloud Functions on EdgeOne Pages - Express",
-  description: "Cloud Functions allow you to run code in the Node.js Runtime without managing servers. With its capabilities, you can easily develop and deploy full-stack applications based on the Express framework on Pages.",
+  title: "PSAistudio - SaaS Payment Platform",
+  description:
+    "PSAistudio provides a modern, secure, and scalable payment infrastructure for SaaS businesses. Accept subscriptions, one-time payments, and invoices with a seamless developer experience.",
+  keywords: [
+    "SaaS",
+    "payment",
+    "billing",
+    "subscription",
+    "PSAistudio",
+    "payment platform",
+    "online payments",
+  ],
 };
 
 export default function RootLayout({

@@ -4,6 +4,16 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Play, ExternalLink, Zap } from "lucide-react"
+import {
+  heroContent,
+  ctaButtons,
+  featuresContent,
+  pricingContent,
+  codeDemoContent,
+  apiDemoContent,
+  footerContent,
+  navItems,
+} from "@/data/content"
 
 export default function Home() {
   const [apiResult, setApiResult] = useState<string>("")
@@ -16,11 +26,16 @@ export default function Home() {
       const data = await response.json();
       setApiResult(data.message);
     } catch (error) {
-      setApiResult("Error: Failed to call API")
+      setApiResult(apiDemoContent.errorMessage)
     } finally {
       setIsLoading(false)
     }
   }
+
+  const primaryCta = ctaButtons.find((b) => b.variant === "primary")!
+  const outlineCta = ctaButtons.find((b) => b.variant === "outline")!
+  const logoNav = navItems.find((n) => n.label === "EdgeOne Pages")!
+  const githubNav = navItems.find((n) => n.label === "GitHub")!
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -28,16 +43,16 @@ export default function Home() {
       <header className="border-b border-gray-800">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <a href="https://pages.edgeone.ai" target="_blank" rel="noopener noreferrer">
+            <a href={logoNav.href} target="_blank" rel="noopener noreferrer">
             <div className="flex items-center space-x-3">
               <div className="w-6 h-6rounded-full flex items-center justify-center">
                 <img src="/eo-logo-blue.svg" alt="EdgeOne Pages" width={32} height={32} />
               </div>
-              <h1 className="text-lg font-semibold">EdgeOne Pages</h1>
+              <h1 className="text-lg font-semibold">{logoNav.label}</h1>
             </div>
             </a>
             <a
-              href="https://github.com/TencentEdgeOne/express-template"
+              href={githubNav.href}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -63,64 +78,105 @@ export default function Home() {
       {/* Main Content */}
       <main className="container mx-auto px-6 py-16">
         <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Main Title */}
+          {/* Hero Section */}
           <div className="space-y-4">
             <h1 className="text-5xl font-bold leading-tight">
-              Cloud Functions on EdgeOne Pages - Express
+              {heroContent.title}
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Cloud Functions allow you to run code in the Node.js Runtime without managing servers. With its capabilities, you can easily develop and deploy full-stack applications based on the Express framework on Pages.
+              {heroContent.description}
             </p>
           </div>
 
-          {/* Action Buttons */}
+          {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="https://edgeone.ai/pages/new?from=github&template=express-template" target="_blank" rel="noopener noreferrer">
-            <Button 
-              size="lg" 
+            <a href={primaryCta.href} target="_blank" rel="noopener noreferrer">
+            <Button
+              size="lg"
               className="bg-[#1c66e5] hover:bg-[#1c66e5]/90 text-white px-8 py-3 text-lg cursor-pointer"
             >
               <Zap className="w-5 h-5 mr-2" />
-              One-Click Deployment
+              {primaryCta.label}
             </Button>
             </a>
-            <a href="https://pages.edgeone.ai/document/node-functions" target="_blank" rel="noopener noreferrer">
-            <Button 
-              variant="outline" 
-              size="lg" 
+            <a href={outlineCta.href} target="_blank" rel="noopener noreferrer">
+            <Button
+              variant="outline"
+              size="lg"
               className="border-gray-600 hover:bg-gray-800 text-white px-8 py-3 text-lg cursor-pointer"
             >
               <ExternalLink className="w-5 h-5 mr-2" />
-              View Documentation
+              {outlineCta.label}
             </Button>
             </a>
+          </div>
+
+          {/* Features Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+            {featuresContent.map((feature) => (
+              <Card key={feature.title} className="bg-gray-900 border-gray-700 text-left">
+                <CardHeader>
+                  <CardTitle className="text-white">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Pricing Section */}
+          <div className="pt-8">
+            <h2 className="text-3xl font-bold mb-8">Pricing Plans</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {pricingContent.map((plan) => (
+                <Card
+                  key={plan.name}
+                  className={`bg-gray-900 border-gray-700 text-left ${
+                    plan.highlighted ? "ring-2 ring-[#1c66e5]" : ""
+                  }`}
+                >
+                  <CardHeader>
+                    <CardTitle className="text-white">{plan.name}</CardTitle>
+                    <div className="mt-2">
+                      <span className="text-3xl font-bold text-white">{plan.price}</span>
+                      <span className="text-gray-400">{plan.period}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <ul className="space-y-2">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="text-sm text-gray-300 flex items-center">
+                          <span className="w-1.5 h-1.5 bg-[#1c66e5] rounded-full mr-2 shrink-0" />
+                          {feat}
+                        </li>
+                      ))}
+                    </ul>
+                    <Button
+                      className={`w-full cursor-pointer ${
+                        plan.highlighted
+                          ? "bg-[#1c66e5] hover:bg-[#1c66e5]/90 text-white"
+                          : "bg-gray-800 hover:bg-gray-700 text-white"
+                      }`}
+                    >
+                      {plan.cta}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
           {/* Code Block */}
           <Card className="bg-gray-900 border-gray-700 text-left">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-mono text-gray-400">
-                ./cloud-functions/express/[[default]].js
+                {codeDemoContent.filePath}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <pre className="text-sm text-gray-200 font-mono leading-relaxed">
-{`import express from "express";
-const app = express();
-
-// Add logging middleware
-app.use((req, res, next) => {
-  console.log(\`[Log] $\{req.method} $\{req.url}\`);
-  next();
-});
-
-// Add root route handling
-app.get("/", (req, res) => {
-  res.json({ message: "Hello from Express on Cloud Functions!" });
-});
-
-// Export the handling function
-export default app;`}
+                {codeDemoContent.code}
               </pre>
             </CardContent>
           </Card>
@@ -129,7 +185,7 @@ export default app;`}
           <Card className="bg-gray-900 border-gray-700">
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <Button 
+                <Button
                   onClick={handleApiCall}
                   disabled={isLoading}
                   className="bg-[#1c66e5] hover:bg-[#1c66e5]/90 text-white cursor-pointer"
@@ -139,11 +195,11 @@ export default app;`}
                   ) : (
                     <Play className="w-4 h-4 mr-2" />
                   )}
-                  Execute API Call
+                  {apiDemoContent.buttonLabel}
                 </Button>
                 {apiResult && (
                   <div className="text-left">
-                    <p className="text-sm text-gray-400 mb-2">API Call Result:</p>
+                    <p className="text-sm text-gray-400 mb-2">{apiDemoContent.resultLabel}</p>
                     <p className="text-green-400 font-mono bg-gray-800 px-3 py-2 rounded">
                       {apiResult}
                     </p>
@@ -159,7 +215,7 @@ export default app;`}
       <footer className="border-t border-gray-800 mt-16">
         <div className="container mx-auto px-6 py-8">
           <div className="text-center text-gray-400">
-            <p>Powered by EdgeOne Pages</p>
+            <p>{footerContent.text}</p>
           </div>
         </div>
       </footer>

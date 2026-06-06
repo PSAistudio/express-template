@@ -1,16 +1,24 @@
+/**
+ * PSAistudio - Express Cloud Function
+ *
+ * Handles API requests for the SaaS payment platform.
+ * Provides logging middleware and a root endpoint that
+ * returns a greeting message from the Cloud Functions runtime.
+ */
+
 import express from "express";
 const app = express();
 
-// 添加日志中间件
+// Logging middleware — records each incoming request
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   next();
 });
 
-// 添加根路由处理
+// Root route — returns a greeting from the Cloud Functions backend
 app.get("/", (req, res) => {
   res.json({ message: "Hello from Express on Cloud Functions!" });
 });
 
-// 导出处理函数
+// Export the Express app as the Cloud Function handler
 export default app;
